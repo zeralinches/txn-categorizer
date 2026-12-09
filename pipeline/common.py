@@ -134,4 +134,11 @@ def flatten(d: dict, prefix: str = "") -> dict:
 
 
 def command_line() -> str:
-    return " ".join([Path(sys.executable).name, "-m", *sys.argv]) if sys.argv else ""
+    """Команда запуска шага в виде `python -m pipeline.<step> --config ...` (без абсолютных путей)."""
+    if not sys.argv:
+        return ""
+    try:
+        module = ".".join(Path(sys.argv[0]).resolve().relative_to(ROOT).with_suffix("").parts)
+    except ValueError:
+        module = Path(sys.argv[0]).name
+    return " ".join(["python", "-m", module, *sys.argv[1:]])

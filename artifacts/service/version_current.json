@@ -1,0 +1,24 @@
+{
+    "model_version": "v2",
+    "backend": "sklearn",
+    "release_version": "v2",
+    "registry_version": "2",
+    "mlflow_run_id": "bd77be3b46b64a618510378745772386",
+    "config_name": "candidate",
+    "git_commit": "49bf825b2f409a0400b59b4df8e48d0775ed54ba",
+    "data_version": "v1",
+    "eval_version": "v1",
+    "preprocessing_version": "pp2-translit",
+    "features_version": "fv2-char-tfidf",
+    "model_sha256": "ccc3995af2cc4cc2534e8aed0cf28f51441022db7edf3951cff15f5050190cd8",
+    "confidence_threshold": 0.4,
+    "previous_release": "v1",
+    "created_at": "2026-12-09T14:45:15+00:00",
+    "metrics": {
+        "eval_accuracy": 1.0,
+        "invalid_handled": 1.0,
+        "holdout_macro_f1": 0.998,
+        "latency_ms_p95_single": 0.662,
+        "model_size_kb": 161.9
+    }
+}

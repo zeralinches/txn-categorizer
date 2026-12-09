@@ -1,0 +1,4 @@
+/health ok; /version: model_version=v2 run_id=bd77be3b46b64a618510378745772386 commit=49bf825b
+/predict -> 200 {'request_id': 'd6db17210d8a4a808a451d48989979dd', 'category': 'groceries', 'confidence': 0.9541, 'low_confidence': False, 'model_version': 'v2'}
+/predict (empty) -> 422 {'request_id': '109b33fe2d694b6fab78ce0e440047cc', 'error': {'code': 'empty_input', 'message': 'Пустое описание транзакции'}}
+SMOKE OK

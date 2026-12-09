@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "eval_version_matches",
+      "value": "v1",
+      "threshold": "v1",
+      "passed": true
+    },
+    {
+      "name": "eval_accuracy",
+      "value": 1.0,
+      "threshold": 0.8,
+      "passed": true
+    },
+    {
+      "name": "invalid_handled",
+      "value": 1.0,
+      "threshold": 1.0,
+      "passed": true
+    },
+    {
+      "name": "holdout_macro_f1",
+      "value": 0.998,
+      "threshold": 0.9,
+      "passed": true
+    }
+  ],
+  "config_name": "candidate",
+  "model_sha256": "ccc3995af2cc4cc2534e8aed0cf28f51441022db7edf3951cff15f5050190cd8",
+  "mlflow_run_id": "bd77be3b46b64a618510378745772386",
+  "gate_config": {
+    "eval_version": "v1",
+    "min_eval_accuracy": 0.8,
+    "min_invalid_handled": 1.0,
+    "min_holdout_macro_f1": 0.9
+  }
+}

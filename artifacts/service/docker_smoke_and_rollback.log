@@ -1,0 +1,24 @@
+### docker build -t txn-categorizer:49bf825 . (GIT_COMMIT=49bf825b…; в этой среде Docker Hub закрыт, база — локальная сборка CPython 3.13 вместо python:3.13-slim, см. README)
+### docker run txn-categorizer:49bf825 (MODEL_VERSION=current -> v2)
+/health ok; /version: model_version=v2 run_id=bd77be3b46b64a618510378745772386 commit=49bf825b
+/predict -> 200 {'request_id': 'b8354598c563489aba7927a6d5cc424d', 'category': 'groceries', 'confidence': 0.9541, 'low_confidence': False, 'model_version': 'v2'}
+/predict (empty) -> 422 {'request_id': '86e224b4edd349558c0843cdbcb779bc', 'error': {'code': 'empty_input', 'message': 'Пустое описание транзакции'}}
+SMOKE OK
+container health: healthy
+docker stats: mem=101.3MiB / 7.836GiB cpu=6.82%
+
+### Откат: тот же образ, MODEL_VERSION=v1
+/health ok; /version: model_version=v1 run_id=752fa93f090941ab8ae277256e77015d commit=49bf825b
+/predict -> 200 {'request_id': '3b7542f922d3479584818860db20151b', 'category': 'groceries', 'confidence': 0.5204, 'low_confidence': False, 'model_version': 'v1'}
+/predict (empty) -> 422 {'request_id': '1257f7c243fc4cd598e3dbed704f5712', 'error': {'code': 'empty_input', 'message': 'Пустое описание транзакции'}}
+SMOKE OK
+
+### Возврат: MODEL_VERSION=v2
+/health ok; /version: model_version=v2 run_id=bd77be3b46b64a618510378745772386 commit=49bf825b
+/predict -> 200 {'request_id': '92521654ebaf4763b03ff5226e06b2d4', 'category': 'groceries', 'confidence': 0.9541, 'low_confidence': False, 'model_version': 'v2'}
+/predict (empty) -> 422 {'request_id': '5245232f8f61411e8d7df5d18d4a349b', 'error': {'code': 'empty_input', 'message': 'Пустое описание транзакции'}}
+SMOKE OK
+
+### docker logs svc (хвост)
+{"ts": "2026-12-09T14:47:48.152+00:00", "request_id": "5245232f8f61411e8d7df5d18d4a349b", "route": "/predict", "status": "invalid", "http_code": 422, "latency_ms": 1.319, "model_version": "v2", "mlflow_run_id": "bd77be3b46b64a618510378745772386", "input_len": 0, "category": null, "confidence": null, "low_confidence": null, "error_code": "empty_input"}
+INFO:     172.17.0.1:37818 - "POST /predict HTTP/1.1" 422 Unprocessable Content

@@ -1,0 +1,13 @@
+### Откат на предыдущую версию
+[rollback] CURRENT: v2 -> v1. Перезапустите сервис и выполните smoke-test.
+/health ok; /version: model_version=v1 run_id=752fa93f090941ab8ae277256e77015d commit=49bf825b
+/predict -> 200 {'request_id': '0bc735123b6e4dd2a8dfd869717d79ec', 'category': 'groceries', 'confidence': 0.5204, 'low_confidence': False, 'model_version': 'v1'}
+/predict (empty) -> 422 {'request_id': '1d2b369d9b4d4abd974c97347da11d04', 'error': {'code': 'empty_input', 'message': 'Пустое описание транзакции'}}
+SMOKE OK
+
+### Возврат на v2
+[rollback] CURRENT: v1 -> v2. Перезапустите сервис и выполните smoke-test.
+/health ok; /version: model_version=v2 run_id=bd77be3b46b64a618510378745772386 commit=49bf825b
+/predict -> 200 {'request_id': '71753aca975b4ee8bfdd1acab10fe21c', 'category': 'groceries', 'confidence': 0.9541, 'low_confidence': False, 'model_version': 'v2'}
+/predict (empty) -> 422 {'request_id': '3936ddb2a9f64878903d3fc2e7408484', 'error': {'code': 'empty_input', 'message': 'Пустое описание транзакции'}}
+SMOKE OK

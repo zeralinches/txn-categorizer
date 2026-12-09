@@ -1,0 +1,32 @@
+{
+  "requests": 82,
+  "by_status": {
+    "ok": 78,
+    "invalid": 4
+  },
+  "by_model_version": {
+    "v2": 82
+  },
+  "error_rate": 0.0,
+  "invalid_rate": 0.0488,
+  "low_confidence_rate": 0.0,
+  "latency_ms_p50": 1.284,
+  "latency_ms_p95": 2.292,
+  "latency_ms_max": 9.673,
+  "mean_input_len": 19.5,
+  "category_share": {
+    "groceries": 0.372,
+    "restaurants": 0.154,
+    "marketplaces": 0.141,
+    "health": 0.115,
+    "telecom_utilities": 0.115,
+    "transport": 0.064,
+    "subscriptions": 0.038
+  },
+  "error_codes": {
+    "empty_input": 3,
+    "too_long": 1
+  },
+  "alerts": [],
+  "status": "OK"
+}

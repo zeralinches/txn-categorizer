@@ -1,0 +1,20 @@
+{
+  "model_sha256": "ccc3995af2cc4cc2534e8aed0cf28f51441022db7edf3951cff15f5050190cd8",
+  "eval_version": "v1",
+  "eval_sha256": "c90db58b7ec6b9e4ab221065b9b907dc049d17603aa2838d8b90e72a94630066",
+  "eval_cases": 20,
+  "eval_accuracy": 1.0,
+  "invalid_handled": 1.0,
+  "eval_acc_edge": 1.0,
+  "eval_acc_invalid": 1.0,
+  "eval_acc_normal": 1.0,
+  "eval_acc_other": 1.0,
+  "eval_acc_unseen": 1.0,
+  "holdout_accuracy": 0.996,
+  "holdout_macro_f1": 0.998,
+  "holdout_other_share": 0.004,
+  "latency_ms_p50_single": 0.351,
+  "latency_ms_p95_single": 0.662,
+  "latency_ms_per_item_batch": 0.0248,
+  "model_size_kb": 161.9
+}

@@ -1,0 +1,4 @@
+2026-12-09T14:44:52+00:00 publish v1 (config=baseline, run=752fa93f090941ab8ae277256e77015d, prev=None)
+2026-12-09T14:45:16+00:00 publish v2 (config=candidate, run=bd77be3b46b64a618510378745772386, prev=v1)
+2026-12-09T14:47:07+00:00 rollback v2 -> v1
+2026-12-09T14:47:11+00:00 rollback v1 -> v2

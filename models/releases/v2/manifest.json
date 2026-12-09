@@ -1,0 +1,37 @@
+{
+  "release_version": "v2",
+  "previous_release": "v1",
+  "created_at": "2026-12-09T14:45:15+00:00",
+  "config_name": "candidate",
+  "config_path": "configs/candidate.yaml",
+  "config_sha256": "a852aa8c6664682e7a4b5561654fc5b08c70a6e624f8b786705030d688698ace",
+  "mlflow_run_id": "bd77be3b46b64a618510378745772386",
+  "model_sha256": "ccc3995af2cc4cc2534e8aed0cf28f51441022db7edf3951cff15f5050190cd8",
+  "confidence_threshold": 0.4,
+  "git_commit": "49bf825b2f409a0400b59b4df8e48d0775ed54ba",
+  "git_dirty": false,
+  "data_version": "v1",
+  "data_sha256": "3f51b9041d41c238731103de1f8a426105ff27602effe4eb0dff22253a900bd9",
+  "eval_version": "v1",
+  "eval_sha256": "c90db58b7ec6b9e4ab221065b9b907dc049d17603aa2838d8b90e72a94630066",
+  "preprocessing_version": "pp2-translit",
+  "features_version": "fv2-char-tfidf",
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+    "scikit-learn": "1.7.2",
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "mlflow": "3.5.1",
+    "joblib": "1.5.2",
+    "fastapi": "0.120.0"
+  },
+  "metrics": {
+    "eval_accuracy": 1.0,
+    "invalid_handled": 1.0,
+    "holdout_macro_f1": 0.998,
+    "latency_ms_p95_single": 0.662,
+    "model_size_kb": 161.9
+  },
+  "registry_version": "2"
+}

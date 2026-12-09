@@ -1,0 +1,9 @@
+dag_id: txn_categorizer_pipeline | schedule: None (ручной запуск) | max_active_runs: 1
+prepare   upstream=[] retries=1 trigger_rule=all_success
+train     upstream=['prepare'] retries=1 trigger_rule=all_success
+evaluate  upstream=['train'] retries=1 trigger_rule=all_success
+validate  upstream=['evaluate'] retries=0 trigger_rule=all_success
+publish   upstream=['validate'] retries=0 trigger_rule=all_success
+
+prepare >> train >> evaluate >> validate >> publish
+(выгружено из DagBag, Airflow 3.1.0)

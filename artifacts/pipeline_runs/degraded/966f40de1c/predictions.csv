@@ -1,0 +1,21 @@
+case_id,case_type,text,expected,predicted,confidence,error_code,correct
+e01,normal,PYATEROCHKA 14567 MOSCOW RUS,groceries,telecom_utilities,0.5837,,False
+e02,normal,YANDEX.GO MOSCOW,transport,telecom_utilities,0.4631,,False
+e03,normal,WILDBERRIES ONLINE 2399.00 RUB,marketplaces,transport,0.7393,,False
+e04,normal,APTEKA 36.6 G MOSKVA,health,other,0.3648,,False
+e05,normal,KINOPOISK MOSKVA RUS,subscriptions,groceries,0.4283,,False
+e06,normal,MTS OPLATA SVYAZI,telecom_utilities,other,0.3231,,False
+e07,normal,Оплата в ВкусВилл 312.50 RUB,groceries,transport,0.6677,,False
+e08,edge,YANDEX*5814*EDA MOSCOW,restaurants,telecom_utilities,0.4363,,False
+e09,edge,YANDEX*4121*PLUS,subscriptions,subscriptions,0.7056,,True
+e10,edge,METRO CASH AND CARRY 23,groceries,groceries,0.5251,,True
+e11,edge,GAZPROMNEFT AZS 112 KAZAN,transport,other,0.3879,,False
+e12,edge,PYATEROCHK,groceries,other,0.3151,,False
+e13,edge,STARS COFFEE ARBAT,restaurants,subscriptions,0.4591,,False
+e14,unseen,CITYMOBIL TAXI,transport,telecom_utilities,0.491,,False
+e15,unseen,ZDRAVSITI APTEKA ONLINE,health,health,0.7107,,True
+e16,unseen,KOFEYNYA SURF COFFEE,restaurants,other,0.3915,,False
+e17,other,XQZ7 PLKMN ZZ,other,other,0.3151,,True
+e18,invalid,,__invalid__,__invalid__,,empty_input,True
+e19,invalid,   12345.00 *** 0000,__invalid__,__invalid__,,no_letters,True
+e20,invalid,OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON ,__invalid__,__invalid__,,too_long,True
