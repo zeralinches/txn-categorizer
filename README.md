@@ -90,6 +90,9 @@ python -m pipeline.publish  --config configs/candidate.yaml     # без усп�
 `confusion_matrix_holdout.csv`, `gate.json`, `train.json`). `key` — хеш конфига, данных и eval:
 повторный запуск с теми же входами пишет «up-to-date» и ничего не перезаписывает, а publish
 не создаёт дубликат версии (сверка sha256 модели).
+После чистого клонирования файла `model.joblib` в каталоге запуска нет (он не коммитится), поэтому train
+создаст новый MLflow run и обновит `train.json`/`gate.json`. Обучение детерминировано: sha256 модели совпадает
+с выпущенной v2 (`ccc3995a…`), это проверено на чистом клоне.
 
 ### MLflow
 ```bash
