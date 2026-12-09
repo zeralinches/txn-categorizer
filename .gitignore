@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+mlflow.db
+mlruns/
+logs/
+data/processed/
+artifacts/pipeline_runs/**/model.joblib
+.pytest_cache/
+airflow_home/

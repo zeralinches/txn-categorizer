@@ -1,0 +1,21 @@
+case_id,case_type,text,expected,note
+e01,normal,PYATEROCHKA 14567 MOSCOW RUS,groceries,частая сеть
+e02,normal,YANDEX.GO MOSCOW,transport,такси
+e03,normal,WILDBERRIES ONLINE 2399.00 RUB,marketplaces,маркетплейс
+e04,normal,APTEKA 36.6 G MOSKVA,health,аптека
+e05,normal,KINOPOISK MOSKVA RUS,subscriptions,подписка
+e06,normal,MTS OPLATA SVYAZI,telecom_utilities,связь
+e07,normal,Оплата в ВкусВилл 312.50 RUB,groceries,кириллица
+e08,edge,YANDEX*5814*EDA MOSCOW,restaurants,"общий префикс YANDEX, MCC в строке"
+e09,edge,YANDEX*4121*PLUS,subscriptions,общий префикс YANDEX
+e10,edge,METRO CASH AND CARRY 23,groceries,слово METRO как у метро
+e11,edge,GAZPROMNEFT AZS 112 KAZAN,transport,АЗС отнесены к транспорту
+e12,edge,PYATEROCHK,groceries,обрезанный дескриптор
+e13,edge,STARS COFFEE ARBAT,restaurants,кофейня с топонимом
+e14,unseen,CITYMOBIL TAXI,transport,бренда нет в обучении
+e15,unseen,ZDRAVSITI APTEKA ONLINE,health,бренда нет в обучении
+e16,unseen,KOFEYNYA SURF COFFEE,restaurants,бренда нет в обучении
+e17,other,XQZ7 PLKMN ZZ,other,бессмысленный текст → низкая уверенность
+e18,invalid,,__invalid__,пустой ввод → empty_input
+e19,invalid,   12345.00 *** 0000,__invalid__,нет букв → no_letters
+e20,invalid,OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON OZON ,__invalid__,250 символов → too_long

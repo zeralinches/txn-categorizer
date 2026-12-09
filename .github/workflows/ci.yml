@@ -1,0 +1,61 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-gate:
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_TRACKING_URI: sqlite:///ci-mlflow.db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Tests (API, валидация, gate, модель) — без сети, ключей и GPU
+        run: python -m pytest -q
+      - name: Quality gate — кандидат должен пройти
+        run: python -m pipeline.run_pipeline --config configs/candidate.yaml --no-publish
+      - name: Quality gate — испорченная версия должна быть заблокирована
+        run: |
+          if python -m pipeline.run_pipeline --config configs/degraded.yaml --no-publish; then
+            echo "gate пропустил испорченную модель"; exit 1
+          fi
+          echo "gate заблокировал degraded — ок"
+      - name: Upload eval artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-artifacts
+          path: |
+            artifacts/pipeline_runs/**/metrics.json
+            artifacts/pipeline_runs/**/gate.json
+            artifacts/pipeline_runs/**/errors.md
+
+  docker-smoke:
+    runs-on: ubuntu-latest
+    needs: test-and-gate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build image
+        run: docker build --build-arg GIT_COMMIT=${GITHUB_SHA} -t txn-categorizer:${GITHUB_SHA::8} .
+      - name: Smoke-test текущей версии
+        run: |
+          pip install httpx==0.28.1
+          docker run -d --name svc -p 8000:8000 txn-categorizer:${GITHUB_SHA::8}
+          python scripts/smoke_test.py --url http://localhost:8000 --expect-version "$(cat models/releases/CURRENT)"
+      - name: Smoke-test отката (MODEL_VERSION=v1)
+        run: |
+          docker rm -f svc
+          docker run -d --name svc -p 8000:8000 -e MODEL_VERSION=v1 txn-categorizer:${GITHUB_SHA::8}
+          python scripts/smoke_test.py --url http://localhost:8000 --expect-version v1
+      - if: always()
+        run: docker logs svc || true

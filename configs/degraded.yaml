@@ -1,0 +1,31 @@
+# Намеренно испорченная версия для демонстрации блокировки quality gate:
+# обучение на 3 % данных и 40 признаках. Такой «кандидат» не должен попасть в выпуск.
+name: degraded
+seed: 42
+data:
+  raw_path: data/raw/transactions_v1.csv
+  data_version: v1
+  test_size: 0.2
+  train_fraction: 0.03
+eval:
+  path: eval/eval_v1.csv
+  version: v1
+preprocessing:
+  version: pp2-translit
+  translit: true
+  strip_digits: true
+  drop_noise_words: true
+features:
+  version: fv2-char-tfidf-40
+  analyzer: char_wb
+  ngram_range: [2, 5]
+  min_df: 1
+  tfidf: true
+  sublinear_tf: true
+  max_features: 40
+model:
+  type: logreg
+  params:
+    C: 10.0
+    max_iter: 2000
+confidence_threshold: 0.40

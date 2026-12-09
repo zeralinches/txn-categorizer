@@ -1,0 +1,30 @@
+# Кандидат: транслитерация + символьные n-граммы TF-IDF + логистическая регрессия + порог уверенности
+name: candidate
+seed: 42
+data:
+  raw_path: data/raw/transactions_v1.csv
+  data_version: v1
+  test_size: 0.2
+  train_fraction: 1.0
+eval:
+  path: eval/eval_v1.csv
+  version: v1
+preprocessing:
+  version: pp2-translit
+  translit: true
+  strip_digits: true
+  drop_noise_words: true
+features:
+  version: fv2-char-tfidf
+  analyzer: char_wb
+  ngram_range: [2, 5]
+  min_df: 2
+  tfidf: true
+  sublinear_tf: true
+  max_features: null
+model:
+  type: logreg
+  params:
+    C: 10.0
+    max_iter: 2000
+confidence_threshold: 0.40

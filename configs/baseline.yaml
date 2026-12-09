@@ -1,0 +1,28 @@
+# Baseline: мешок слов + наивный Байес, без транслитерации и без порога уверенности
+name: baseline
+seed: 42
+data:
+  raw_path: data/raw/transactions_v1.csv
+  data_version: v1
+  test_size: 0.2
+  train_fraction: 1.0
+eval:
+  path: eval/eval_v1.csv
+  version: v1
+preprocessing:
+  version: pp1
+  translit: false
+  strip_digits: true
+  drop_noise_words: false
+features:
+  version: fv1-word-count
+  analyzer: word
+  ngram_range: [1, 1]
+  min_df: 1
+  tfidf: false
+  max_features: null
+model:
+  type: naive_bayes
+  params:
+    alpha: 1.0
+confidence_threshold: 0.0

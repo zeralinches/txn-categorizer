@@ -1,0 +1,5 @@
+# Порог выпуска. Объявлен вместе с eval v1, до финального сравнения моделей. См. eval/RUBRIC.md
+eval_version: v1
+min_eval_accuracy: 0.80
+min_invalid_handled: 1.0
+min_holdout_macro_f1: 0.90
