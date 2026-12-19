@@ -201,6 +201,6 @@ python scripts/error_analysis.py > artifacts/error_analysis.md
 - Порог уверенности 0.40 выбран заранее, без подбора на eval.
 - Модели и Docker-образ проверены в облачной песочнице, где Docker Hub закрыт: образ собирался из того же
   Dockerfile с локальной сборкой CPython 3.13 вместо `python:3.13-slim` (`--build-arg BASE_IMAGE=…`).
-  С официальной базой сборку выполняет CI.
+  С официальной базой образ собирается и проходит smoke-test в CI ([прогон](https://github.com/zeralinches/txn-categorizer/actions/runs/50488219552)).
 - Модели v1/v2 обучены на коммите `49bf825`; последующие коммиты меняют только документацию,
   скрипты отчётов и формат тега `command` в MLflow, на модель они не влияют.

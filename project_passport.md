@@ -78,6 +78,7 @@
 - Тесты: 34 (`tests/`): health/version, успешный запрос, request_id, невалидный ввод, схема, контролируемая 500,
   отсутствие текста в логах, вредоносный ввод, quality gate (PASS/BLOCK), модель.
 - CI: `.github/workflows/ci.yml` — pytest, gate для candidate (должен пройти) и degraded (должен быть заблокирован), сборка образа, smoke-test и откат.
+  Зелёный прогон: https://github.com/zeralinches/txn-categorizer/actions/runs/50488219552 (оба задания success, образ собран на `python:3.13-slim`).
 
 ## 7. Эксплуатация, откат, ресурсы, безопасность
 **Метрики и пороги** (`configs/monitoring.yaml`, `scripts/monitor.py`, ALERT = код 1): error_rate > 2 %,
