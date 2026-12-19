@@ -12,7 +12,7 @@
 ## 2. Репозиторий и версии
 | Компонент | Версия |
 |---|---|
-| Репозиторий | `<ссылка на репозиторий>`, тег `submission-v1` (финальный коммит) |
+| Репозиторий | https://github.com/zeralinches/txn-categorizer, тег `submission-v1` (финальный коммит) |
 | Код, на котором обучены v1/v2 | commit `49bf825b2f409a0400b59b4df8e48d0775ed54ba` (`git_dirty=False`) |
 | Окружение | Python 3.13.18, scikit-learn 1.7.2, numpy 2.3.4, pandas 2.3.3, MLflow 3.5.1, FastAPI 0.120.0; полный список — `requirements.txt`; Airflow 3.1.0 (отдельный venv, Python 3.12) |
 | Данные | `data/raw/transactions_v1.csv`, **data v1**, sha256 `3f51b9041d41c238…00bd9`; генератор `data/generate_data.py --seed 42`; 1260 строк → 1254 после дедупликации → train 1003 / test 251 (стратифицированно, seed 42), train sha256 `8767f151…` |
